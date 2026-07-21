@@ -1,0 +1,38 @@
+name: Bulko Email Domain Health Check
+description: Check MX, SPF, DMARC, DKIM, MTA-STS, and TLS-RPT before email configuration changes reach production.
+author: Bulko
+
+branding:
+  icon: mail
+  color: purple
+
+inputs:
+  domain:
+    description: Domain to inspect, without a protocol or path.
+    required: true
+  dkim-selectors:
+    description: Comma-separated DKIM selectors to inspect. Leave empty to skip DKIM.
+    required: false
+    default: default,selector1,selector2,google
+  fail-on:
+    description: Failure threshold — critical, warning, or never.
+    required: false
+    default: critical
+  report-file:
+    description: Optional path for the JSON report.
+    required: false
+    default: ''
+
+outputs:
+  status:
+    description: Overall status — pass, warning, or fail.
+  score:
+    description: Deliverability configuration score from 0 to 100.
+  report:
+    description: Complete JSON report.
+  mx-hosts:
+    description: Comma-separated MX hosts discovered for the domain.
+
+runs:
+  using: node24
+  main: index.js
