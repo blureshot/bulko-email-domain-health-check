@@ -50,7 +50,7 @@ Missing or unusable MX is critical. Missing or weak policy records are warnings,
 
 ## Why Bulko publishes this
 
-[Bulko](https://bulko.io/?utm_source=github&utm_medium=action&utm_campaign=domain_health) helps teams run permission-based email campaigns. A repeatable domain check makes DNS changes visible in pull requests and scheduled monitoring, before a configuration issue affects delivery.
+[Bulko](https://bulko.io/en/?utm_source=github&utm_medium=action&utm_campaign=domain_health) helps teams run permission-based email campaigns. A repeatable domain check makes DNS changes visible in pull requests and scheduled monitoring, before a configuration issue affects delivery.
 
 This action reads public DNS and the public MTA-STS policy only. It does not send email or require a Bulko account.
 
